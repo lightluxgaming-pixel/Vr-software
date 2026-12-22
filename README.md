@@ -1,28 +1,27 @@
 # VoidLux VR
 
-A full-immersion WebXR shell prototype for Meta Quest 3S. This is the browser-test foundation for the larger VoidLux VR system—not an Android launcher or a replacement for Quest OS.
+VoidLux is a full-immersion-first spatial interface prototype for Meta Quest 3S, with an optional passthrough mode where Quest Browser exposes WebXR `immersive-ar`.
 
-## Run on Quest 3S
+## Launch on Quest 3S
 
-1. Host this repository over **HTTPS** (WebXR immersive sessions require a secure context).
-2. Open the hosted page in Meta Quest Browser.
-3. Select **Enter VoidLux VR** and allow VR access.
-4. Allow hand tracking when prompted. Controllers remain supported as a fallback.
+1. Enable GitHub Pages in **Settings → Pages → Deploy from a branch → `main` → `/(root)`**.
+2. Open the published HTTPS site in Meta Quest Browser.
+3. Choose **Void Space** for immersive VR or **Passthrough** to place the VoidLux interface over your room.
+4. Use controller pointing + trigger, or pinch your index finger and thumb to select dock items.
 
-GitHub Pages can host the static files: repository **Settings → Pages → Deploy from a branch → main → /(root)**. Wait for the Pages URL, then open it in Quest Browser.
+## Interface
 
-## Current prototype
+- Persistent floating bottom dock: Home, Apps, Worlds, Files, System.
+- Context panel above the dock for the selected module.
+- Void Space: custom dark environment, violet lighting, and spatial grid.
+- Passthrough: transparent WebXR scene so the real room remains visible behind the interface.
+- Hand tracking pinch interaction and controller ray selection.
+- Desktop preview for layout testing.
 
-- Immersive VR scene (`immersive-vr` only; no AR/passthrough session).
-- VoidLux dark-metal / violet visual identity.
-- Floating spatial control deck with selectable panels.
-- Controller ray interaction and trigger selection.
-- Optional WebXR hand input with pinch-to-select.
-- Desktop preview mode for layout testing.
-- Responsive Quest Browser UI and session status.
+## Browser/platform notes
 
-## Scope and limitations
+Passthrough availability depends on the headset, browser version, permissions, and WebXR feature support. The app checks `immersive-ar` support and disables the Passthrough button if the browser does not expose it. It does not request camera access directly.
 
-This is a WebXR application running inside Quest Browser. A browser page cannot replace the Quest system shell, launch arbitrary native apps, or provide OS-level permissions. Those require a separate native Android/OpenXR project and appropriate platform APIs.
+This is a WebXR app running inside Quest Browser—not a replacement for Quest OS. A browser app cannot become the system launcher, run arbitrary native apps, or grant OS-level permissions. Those features require a separate native Android/OpenXR implementation.
 
-Three.js is loaded from a CDN, so the first load needs internet access.
+Three.js is loaded from jsDelivr, so the first load requires internet access.
