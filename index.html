@@ -83,7 +83,7 @@ function makeCard(title,subtitle,x,y,z,kind){
  const mat=new THREE.MeshStandardMaterial({map:labelTexture(title,subtitle),metalness:.28,roughness:.38,emissive:0x100a1b,emissiveIntensity:.45});
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(1.18,.69,.055),mat);group.add(mesh);
  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:0x9b7bdb,transparent:true,opacity:.65}));group.add(edge);
- mesh.userData={kind,title,group};interactive.push(mesh);world.add(group);cards.push(group);return group;
+ mesh.userData={kind,title,group};interactive.push(mesh);deck.add(group);cards.push(group);return group;
 }
 const deck=new THREE.Group();deck.position.set(0,1.58,-2.35);world.add(deck);
 const plate=new THREE.Mesh(new THREE.BoxGeometry(4.35,2.55,.11),new THREE.MeshStandardMaterial({color:0x171321,metalness:.75,roughness:.32,transparent:true,opacity:.96}));deck.add(plate);
