@@ -113,7 +113,7 @@ for(let i=0;i<2;i++){const hand=renderer.xr.getHand(i);scene.add(hand);const ray
 const jointTip='index-finger-tip',thumbTip='thumb-tip',indexBase='index-finger-metacarpal';
 function updateHands(frame){
  if(!frame)return;const ref=renderer.xr.getReferenceSpace();
- for(const item of handRays){const src=renderer.xr.getSession()?.inputSources;const input=src&&Array.from(src).find(s=>s.hand&&s.hand===item.hand);if(!input)continue;
+ const session=renderer.xr.getSession();const handInputs=session?Array.from(session.inputSources).filter(s=>s.hand):[];for(let handIndex=0;handIndex<handRays.length;handIndex++){const item=handRays[handIndex];const input=handInputs[handIndex];if(!input)continue;
  const a=frame.getJointPose(input.hand.get(jointTip),ref),b=frame.getJointPose(input.hand.get(thumbTip),ref),base=frame.getJointPose(input.hand.get(indexBase),ref);
  if(!a||!b||!base)continue;
  const tip=new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().fromArray(a.transform.matrix));
