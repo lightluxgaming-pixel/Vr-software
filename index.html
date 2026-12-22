@@ -2,22 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#08070d">
-<title>VoidLux VR</title>
+<meta name="description" content="VoidLux — a spatial home interface for Meta Quest.">
+<title>VoidLux — Spatial System</title>
 <style>
-:root{color-scheme:dark;--violet:#b79aff;--cyan:#8be9fd;--muted:#a79db9}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08070d;color:#f5f1ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}#stage{position:fixed;inset:0}canvas{display:block}
-#landing{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 45%,#38205288,transparent 62%),linear-gradient(145deg,#09070f,#100b19)}
-.shell{width:min(760px,100%);padding:clamp(25px,5vw,48px);border:1px solid #c5a6ff35;border-radius:30px;background:linear-gradient(145deg,#211a31ed,#0b0912ee);box-shadow:0 30px 100px #000b,0 0 90px #8b5cf622;backdrop-filter:blur(24px)}
-.brand{display:flex;align-items:center;gap:12px;color:#d1bdff;font-size:11px;font-weight:800;letter-spacing:.23em}.mark{width:40px;height:40px;border:1px solid #b99aff;border-radius:13px;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 0 18px #a78bfa33,0 0 22px #a78bfa33}
-h1{font-size:clamp(48px,9vw,82px);letter-spacing:-.07em;line-height:.91;margin:36px 0 18px;font-weight:680}h1 span{color:#b99aff;text-shadow:0 0 35px #9b75ff66}.sub{max-width:570px;color:#b9b0c9;line-height:1.7;font-size:15px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}.mode{min-height:112px;text-align:left;padding:17px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff20}.mode strong{display:block;font-size:15px;margin-bottom:7px}.mode small{display:block;color:#a9a0b9;line-height:1.5}.mode.primary{background:linear-gradient(135deg,#a98af0,#7955c7);color:#120d1e;border:0}.mode.primary small{color:#26183d}.mode:disabled{opacity:.35;cursor:not-allowed}
-.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#877e97;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9dffca;margin:0 7px 1px 0;box-shadow:0 0 9px #9dffca}
-#notice{position:fixed;z-index:7;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;padding:10px 15px;border-radius:30px;background:#100d18d9;border:1px solid #ffffff20;color:#d1c9df;font-size:12px;text-align:center}
-#exit{position:fixed;z-index:8;top:16px;right:16px;display:none;border:1px solid #ffffff30;border-radius:12px;background:#100d18dd;color:white;padding:10px 14px}
+:root{color-scheme:dark;--violet:#b99aff;--muted:#a99fba}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08070d;color:#f5f1ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+#stage{position:fixed;inset:0}
+canvas{display:block;touch-action:none}
+#landing{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,#39215399,transparent 62%),linear-gradient(145deg,#08070e,#120b1d)}
+.shell{width:min(820px,100%);padding:clamp(24px,5vw,50px);border:1px solid #c5a6ff35;border-radius:30px;background:linear-gradient(145deg,#211a31ed,#0b0912f2);box-shadow:0 30px 100px #000b,0 0 90px #8b5cf622;backdrop-filter:blur(24px)}
+.brand{display:flex;align-items:center;gap:12px;color:#d1bdff;font-size:11px;font-weight:800;letter-spacing:.23em}
+.mark{width:42px;height:42px;border:1px solid #b99aff;border-radius:14px;display:grid;place-items:center;font-size:21px;box-shadow:inset 0 0 18px #a78bfa33,0 0 22px #a78bfa33}
+h1{font-size:clamp(48px,9vw,84px);letter-spacing:-.075em;line-height:.9;margin:36px 0 18px;font-weight:700}
+h1 span{color:#b99aff;text-shadow:0 0 35px #9b75ff66}
+.sub{max-width:590px;color:#b9b0c9;line-height:1.75;font-size:15px}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:30px}
+.mode{min-height:112px;text-align:left;padding:17px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff20;color:#f5f1ff;cursor:pointer;transition:.2s}
+.mode:hover{border-color:#b99aff99;background:#ffffff12;transform:translateY(-2px)}
+.mode strong{display:block;font-size:15px;margin-bottom:7px}
+.mode small{display:block;color:#a9a0b9;line-height:1.5}
+.mode.primary{background:linear-gradient(135deg,#b69af4,#7955c7);color:#120d1e;border:0}
+.mode.primary small{color:#26183d}
+.mode:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#877e97;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9dffca;margin:0 7px 1px 0;box-shadow:0 0 9px #9dffca}
+#notice{position:fixed;z-index:7;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;padding:10px 15px;border-radius:30px;background:#100d18d9;border:1px solid #ffffff20;color:#d1c9df;font-size:12px;text-align:center;pointer-events:none}
+#exit{position:fixed;z-index:8;top:16px;right:16px;display:none;border:1px solid #ffffff30;border-radius:12px;background:#100d18dd;color:white;padding:10px 14px;cursor:pointer}
 #landing.hidden{display:none}
-@media(max-width:520px){.modes{grid-template-columns:1fr}.mode{min-height:88px}.meta{gap:10px}}
+#build{position:fixed;left:18px;bottom:18px;color:#786d8b;font-size:10px;letter-spacing:.12em;z-index:2}
+@media(max-width:620px){.modes{grid-template-columns:1fr}.mode{min-height:82px}.meta{gap:10px}h1{margin-top:28px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
@@ -27,88 +43,18 @@ h1{font-size:clamp(48px,9vw,82px);letter-spacing:-.07em;line-height:.91;margin:3
  <div class="shell">
   <div class="brand"><div class="mark">V</div> VOID SYSTEMS <span style="opacity:.4">/</span> SPATIAL INTERFACE</div>
   <h1>Your space.<br><span>Your system.</span></h1>
-  <p class="sub">VoidLux is becoming a spatial home for your Quest. Open a clean floating workspace, move between system modules, and interact with your hands or controllers. Choose the kind of space you want to enter.</p>
+  <p class="sub">A new kind of home for your Quest. Explore a spatial workspace, launch system modules, shape your environment, and interact with your hands or controllers. VoidLux is an independent WebXR experience in active development.</p>
   <div class="modes">
-   <button class="mode primary" id="enterVR"><strong>◈ &nbsp;Void Space</strong><small>Full immersive VR · dark spatial environment</small></button>
-   <button class="mode" id="enterAR"><strong>✧ &nbsp;Passthrough</strong><small>Mixed reality · VoidLux interface over your room</small></button>
+   <button class="mode primary" id="enterVR"><strong>◈ &nbsp;Void Space</strong><small>Full immersive VR · custom digital environment</small></button>
+   <button class="mode" id="enterAR"><strong>✧ &nbsp;Passthrough</strong><small>Mixed reality · interface over your room</small></button>
+   <button class="mode" id="preview"><strong>▣ &nbsp;Desktop Preview</strong><small>Explore the interface without a headset</small></button>
   </div>
-  <div class="meta"><span><i class="dot"></i>Quest Browser</span><span>Hand tracking + controllers</span><span>WebXR prototype</span></div>
+  <div class="meta"><span><i class="dot"></i>Quest 3S ready</span><span>Hand tracking + controllers</span><span>WebXR prototype · v0.3</span></div>
  </div>
 </section>
-<button id="exit">Exit preview</button>
-<div id="notice">VoidLux VR · Choose Void Space or Passthrough</div>
-<script type="module">
-import * as THREE from 'three';
-
-const stage=document.querySelector('#stage'),landing=document.querySelector('#landing'),notice=document.querySelector('#notice'),vrButton=document.querySelector('#enterVR'),arButton=document.querySelector('#enterAR'),exitButton=document.querySelector('#exit');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.xr.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.setClearColor(0x000000,0);stage.appendChild(renderer.domElement);
-const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.05,100);camera.position.set(0,1.62,3.2);
-const hemi=new THREE.HemisphereLight(0xcab8ff,0x161020,1.45);scene.add(hemi);
-const violetLight=new THREE.PointLight(0x9b70ff,18,12);violetLight.position.set(0,2.5,-1.6);scene.add(violetLight);
-const cyanLight=new THREE.PointLight(0x59d7ff,9,10);cyanLight.position.set(-3,1.8,-3);scene.add(cyanLight);
-const voidWorld=new THREE.Group();scene.add(voidWorld);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(18,96),new THREE.MeshStandardMaterial({color:0x100d19,metalness:.52,roughness:.7}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.35;voidWorld.add(floor);
-const grid=new THREE.GridHelper(36,72,0x65478f,0x292139);grid.position.y=-1.345;voidWorld.add(grid);
-for(let i=0;i<4;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4+i*.85,.008,8,160),new THREE.MeshBasicMaterial({color:i%2?0x68518e:0x44315f,transparent:true,opacity:.55-i*.08}));ring.rotation.x=Math.PI/2;ring.position.y=-1.33+i*.001;voidWorld.add(ring)}
-const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<650;i++){const r=8+Math.random()*25,a=Math.random()*Math.PI*2;starPos.push(Math.cos(a)*r,(Math.random()-.3)*14,-Math.sin(a)*r-6)}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));voidWorld.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xbba6ff,size:.022,transparent:true,opacity:.72})));
-
-const ui=new THREE.Group();ui.position.set(0,1.28,-1.65);scene.add(ui);
-function roundedPanel(w,h,r,color,opacity=1){const shape=new THREE.Shape();shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color,transparent:opacity<1,opacity,side:THREE.DoubleSide,depthWrite:false}));}
-function textPlane(text,size,color,width=1024,height=180){const c=document.createElement('canvas');c.width=width;c.height=height;const x=c.getContext('2d');x.font='600 '+size+'px Arial';x.fillStyle=color;x.textBaseline='middle';x.fillText(text,18,height/2);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(width/height*.34,.34),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));return m;}
-const header=roundedPanel(3.8,.62,.12,0x171321,.94);header.position.set(0,.83,-.025);ui.add(header);
-const headerEdge=new THREE.LineSegments(new THREE.EdgesGeometry(header.geometry),new THREE.LineBasicMaterial({color:0x9f7bdd,transparent:true,opacity:.55}));headerEdge.position.copy(header.position);headerEdge.position.z=-.02;ui.add(headerEdge);
-const brand=textPlane('VOIDLUX',58,'#e8ddff',700,160);brand.scale.set(.7,.7,1);brand.position.set(-1.62,.83,.01);ui.add(brand);
-const tagline=textPlane('SPATIAL HOME  /  01',24,'#a99abf',700,160);tagline.scale.set(.55,.55,1);tagline.position.set(.38,.83,.012);ui.add(tagline);
-const statusDot=new THREE.Mesh(new THREE.CircleGeometry(.035,24),new THREE.MeshBasicMaterial({color:0x8cffc1}));statusDot.position.set(1.72,.83,.02);ui.add(statusDot);
-const statusText=textPlane('ONLINE',22,'#9dffca',300,120);statusText.scale.set(.42,.42,1);statusText.position.set(1.82,.83,.02);ui.add(statusText);
-
-const dock=new THREE.Group();dock.position.set(0,-.78,.03);ui.add(dock);
-const dockBg=roundedPanel(4.15,.62,.16,0x171321,.96);dockBg.position.z=-.035;dock.add(dockBg);
-const dockEdge=new THREE.LineSegments(new THREE.EdgesGeometry(dockBg.geometry),new THREE.LineBasicMaterial({color:0x9d7bd2,transparent:true,opacity:.72}));dockEdge.position.z=-.03;dock.add(dockEdge);
-const modules=[
- {id:'home',name:'HOME',icon:'⌂',title:'Welcome home',desc:'Your VoidLux spatial home is online.'},
- {id:'apps',name:'APPS',icon:'▦',title:'Applications',desc:'Your spatial applications will live here.'},
- {id:'worlds',name:'WORLDS',icon:'◉',title:'Environments',desc:'Choose and customize your digital surroundings.'},
- {id:'files',name:'FILES',icon:'▤',title:'Files',desc:'A spatial file browser is planned for this module.'},
- {id:'settings',name:'SYSTEM',icon:'⚙',title:'System controls',desc:'Interaction, display, and experience settings.'}
-];
-const targets=[];
-function addHit(mesh,action){mesh.userData.action=action;targets.push(mesh);return mesh}
-modules.forEach((m,i)=>{
- const x=-1.58+i*.79;
- const btn=roundedPanel(.68,.48,.1,i===0?0x63489a:0x292236,.98);btn.position.set(x,0,.012);dock.add(btn);addHit(btn,()=>openModule(m));
- const icon=textPlane(m.icon,62,'#e6d9ff',180,150);icon.scale.set(.34,.34,1);icon.position.set(x,-.015,.025);dock.add(icon);
- const label=textPlane(m.name,19,'#c7bbd8',260,100);label.scale.set(.3,.3,1);label.position.set(x,-.235,.025);dock.add(label);
-});
-const panel=new THREE.Group();panel.position.set(0,.08,.02);ui.add(panel);panel.visible=false;
-const panelBg=roundedPanel(3.75,.72,.12,0x211a30,.97);panelBg.position.z=-.02;panel.add(panelBg);
-const panelEdge=new THREE.LineSegments(new THREE.EdgesGeometry(panelBg.geometry),new THREE.LineBasicMaterial({color:0xb99aff,transparent:true,opacity:.7}));panelEdge.position.z=-.01;panel.add(panelEdge);
-let panelTitle=textPlane('Welcome home',40,'#f1eaff',900,160);panelTitle.scale.set(.68,.68,1);panelTitle.position.set(-1.78,.16,.01);panel.add(panelTitle);
-let panelDesc=textPlane('Your VoidLux spatial home is online.',24,'#bcb1cd',1500,150);panelDesc.scale.set(.62,.62,1);panelDesc.position.set(-1.78,-.16,.01);panel.add(panelDesc);
-function openModule(m){panelTitle.material.map.dispose();panel.remove(panelTitle);panelDesc.material.map.dispose();panel.remove(panelDesc);panelTitle=textPlane(m.title,40,'#f1eaff',900,160);panelTitle.scale.set(.68,.68,1);panelTitle.position.set(-1.78,.16,.01);panel.add(panelTitle);panelDesc=textPlane(m.desc,24,'#bcb1cd',1500,150);panelDesc.scale.set(.62,.62,1);panelDesc.position.set(-1.78,-.16,.01);panel.add(panelDesc);panel.visible=true;notice.textContent=m.name+' · '+m.desc}
-const closeShape=roundedPanel(.32,.32,.08,0x513d70,.98);closeShape.position.set(1.62,.17,.025);panel.add(closeShape);addHit(closeShape,()=>{panel.visible=false;notice.textContent='VoidLux home'});const closeTxt=textPlane('×',54,'#ffffff',150,150);closeTxt.scale.set(.3,.3,1);closeTxt.position.set(1.62,.17,.04);panel.add(closeTxt);
-
-const raycaster=new THREE.Raycaster(),controllerData=[];
-function hitFromRay(origin,direction){raycaster.set(origin,direction);const hits=raycaster.intersectObjects(targets,false);if(hits.length)hits[0].object.userData.action?.()}
-for(let i=0;i<2;i++){const controller=renderer.xr.getController(i);scene.add(controller);const ray=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineBasicMaterial({color:0xb99aff,transparent:true,opacity:.85}));ray.scale.z=5;controller.add(ray);controller.addEventListener('select',()=>{const origin=new THREE.Vector3().setFromMatrixPosition(controller.matrixWorld);const direction=new THREE.Vector3(0,0,-1).applyQuaternion(controller.quaternion);hitFromRay(origin,direction)});controllerData.push(controller)}
-const hands=[];for(let i=0;i<2;i++){const hand=renderer.xr.getHand(i);scene.add(hand);hands.push({hand,pinching:false,last:0})}
-const v1=new THREE.Vector3(),v2=new THREE.Vector3(),v3=new THREE.Vector3();
-function updateHands(){for(const h of hands){const tip=h.hand.getObjectByName('index-finger-tip'),thumb=h.hand.getObjectByName('thumb-tip'),base=h.hand.getObjectByName('index-finger-metacarpal');if(!tip||!thumb||!base||!tip.visible||!thumb.visible||!base.visible)continue;tip.getWorldPosition(v1);thumb.getWorldPosition(v2);base.getWorldPosition(v3);const pinch=v1.distanceTo(v2)<.027;if(pinch&&!h.pinching&&performance.now()-h.last>420){const dir=v1.clone().sub(v3).normalize();hitFromRay(v3,dir);h.last=performance.now()}h.pinching=pinch}}
-function pointerSelect(event){if(renderer.xr.isPresenting)return;const rect=renderer.domElement.getBoundingClientRect();const mouse=new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-((event.clientY-rect.top)/rect.height*2-1));raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(targets,false);if(hits.length)hits[0].object.userData.action?.()}
-renderer.domElement.addEventListener('pointerdown',pointerSelect);
-let mode='vr';
-function setMode(next){mode=next;const passthrough=next==='ar';voidWorld.visible=!passthrough;scene.background=passthrough?null:new THREE.Color(0x08070e);scene.fog=passthrough?null:new THREE.FogExp2(0x08070e,.028);floor.visible=!passthrough;grid.visible=!passthrough;notice.textContent=passthrough?'PASSTHROUGH ACTIVE · VoidLux is floating over your room':'VOID SPACE ACTIVE · immersive environment';}
-async function startSession(type){if(!navigator.xr){notice.textContent='WebXR unavailable. Open this page in Meta Quest Browser over HTTPS.';return}try{const supported=await navigator.xr.isSessionSupported(type);if(!supported){notice.textContent=type==='immersive-ar'?'Passthrough is not exposed by this browser. Try Void Space or update Quest Browser.':'Immersive VR is not supported on this device.';return}const session=await navigator.xr.requestSession(type,{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']});setMode(type==='immersive-ar'?'ar':'vr');renderer.xr.setReferenceSpaceType('local-floor');await renderer.xr.setSession(session);landing.classList.add('hidden');exitButton.style.display='none';session.addEventListener('end',()=>{landing.classList.remove('hidden');notice.textContent='Session ended · ready when you are'});}catch(e){notice.textContent='Could not start '+(type==='immersive-ar'?'passthrough':'VR')+': '+(e.message||e)}}
-vrButton.addEventListener('click',()=>startSession('immersive-vr'));arButton.addEventListener('click',()=>startSession('immersive-ar'));
-const clock=new THREE.Clock();renderer.setAnimationLoop(()=>{updateHands();const t=clock.getElapsedTime();ui.position.y=1.28+Math.sin(t*.7)*.012;statusDot.material.color.setHSL(.38+Math.sin(t*1.5)*.025,.8,.68);renderer.render(scene,camera)});
-let previewMode=false;
-document.querySelector('#exit').addEventListener('click',()=>{previewMode=false;landing.classList.remove('hidden');exitButton.style.display='none';});
-document.querySelector('#enterVR').insertAdjacentHTML('afterend','');
-const previewButton=document.createElement('button');previewButton.className='mode';previewButton.innerHTML='<strong>▣ &nbsp;Desktop Preview</strong><small>Preview the spatial dock without a headset</small>';document.querySelector('.modes').appendChild(previewButton);
-previewButton.addEventListener('click',()=>{previewMode=true;setMode('vr');landing.classList.add('hidden');exitButton.style.display='block';camera.position.set(0,1.62,3.2);camera.lookAt(0,1.25,-1.65);notice.textContent='Desktop preview · click a module in the bottom dock'});
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
-if(navigator.xr){navigator.xr.isSessionSupported('immersive-ar').then(ok=>{arButton.disabled=!ok;if(!ok)arButton.querySelector('small').textContent='Not exposed by this browser · check Quest Browser support'}).catch(()=>{arButton.disabled=true})}else{arButton.disabled=true;vrButton.disabled=true;notice.textContent='WebXR requires Meta Quest Browser over HTTPS.'}
-</script>
+<button id="exit">← Exit experience</button>
+<div id="notice">VOIDLUX · Initializing spatial interface</div>
+<div id="build">VOIDLUX / SPATIAL OS CONCEPT / 0.3</div>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
